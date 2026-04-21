@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Local agent overrides (never commit these)
+CLAUDE.local.md
+.claude/settings.local.json
+.cursor/mcp.json
