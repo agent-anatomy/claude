@@ -1,118 +1,78 @@
-# Claude Code Anatomy
+# Claude Code — Starter Boilerplate
 
-> Claude Code is Anthropic's official CLI for Claude. It reads project context from a `.claude/` folder and `CLAUDE.md` files.
+> A ready-to-use `.claude/` folder + `CLAUDE.md` for your project. Clone, copy, edit.
 
-**Config folder:** `.claude/`  
-**Committed to git:** Partially (see table below)  
-**Official docs:** [Claude Code Docs](https://docs.anthropic.com/en/docs/claude-code)
+Part of [agent-anatomy](https://github.com/agent-anatomy) — boilerplates for every AI coding agent.
 
 ---
 
-## Folder structure
+## Usage
 
-```
-your-project/
-├── CLAUDE.md                      ← team instructions, committed
-├── CLAUDE.local.md                ← personal overrides, gitignored
-└── .claude/                       ← the control center
-    ├── settings.json              ← permissions + config, committed
-    ├── settings.local.json        ← personal permissions, gitignored
-    ├── commands/                  ← custom slash commands
-    │   ├── review.md              → /project:review
-    │   ├── fix-issue.md           → /project:fix-issue
-    │   └── deploy.md              → /project:deploy
-    ├── rules/                     ← modular instruction files
-    │   ├── code-style.md
-    │   ├── testing.md
-    │   └── api-conventions.md
-    ├── skills/                    ← auto-invoked workflows
-    │   ├── security-review/
-    │   │   └── SKILL.md
-    │   └── deploy/
-    │       └── SKILL.md
-    └── agents/                    ← subagent personas
-        ├── code-reviewer.md
-        └── security-auditor.md
+```bash
+# Clone into a temp folder
+git clone https://github.com/agent-anatomy/claude.git .claude-boilerplate
+
+# Copy into your project
+cp .claude-boilerplate/CLAUDE.md ./CLAUDE.md
+cp .claude-boilerplate/CLAUDE.local.md.example ./CLAUDE.local.md
+cp -r .claude-boilerplate/.claude ./.claude
+
+# Clean up
+rm -rf .claude-boilerplate
 ```
 
+Then edit `CLAUDE.md` and `.claude/` to match your project.
+
 ---
 
-## Files explained
+## What's included
 
-### `CLAUDE.md`
-Primary instruction file. Claude reads this at the start of every session. Use for:
-- Project overview and architecture
-- Coding conventions and style rules
-- Commands to run (build, test, lint)
-- What NOT to do
-- Domain knowledge Claude needs
-
-Supports hierarchical loading: root `CLAUDE.md` + any `CLAUDE.md` in subdirectories.
-
-### `CLAUDE.local.md`
-Personal overrides — gitignored. Use for your own preferences that shouldn't apply to the whole team (e.g., preferred verbosity, personal shortcuts).
-
-### `.claude/settings.json`
-Permissions and tool configuration for the project. Controls which tools Claude can run without asking. Committed so the whole team gets the same defaults.
-
-```json
-{
-  "permissions": {
-    "allow": ["Bash(npm:*)", "Bash(git:*)"],
-    "deny": ["Bash(rm -rf:*)"]
-  }
-}
+```
+.claude/
+├── settings.json              ← default permissions (edit as needed)
+├── settings.local.json.example → copy → settings.local.json (gitignored)
+├── commands/
+│   ├── review.md              → /project:review
+│   ├── fix-issue.md           → /project:fix-issue
+│   └── deploy.md              → /project:deploy
+├── rules/
+│   ├── code-style.md          ← coding conventions
+│   ├── testing.md             ← test rules
+│   └── api-conventions.md     ← API patterns
+└── agents/
+    ├── code-reviewer.md       ← strict review persona
+    └── security-auditor.md    ← security audit persona
+CLAUDE.md                      ← main instruction file (edit this first)
+CLAUDE.local.md.example        → copy → CLAUDE.local.md (gitignored)
 ```
 
-### `.claude/settings.local.json`
-Your personal permission overrides — gitignored. Merged on top of `settings.json`.
+---
 
-### `.claude/commands/`
-Custom slash commands scoped to this project. Each `.md` file becomes a `/project:<name>` command. The file content is the prompt sent to Claude when you invoke the command.
+## What to commit vs gitignore
 
-**Example** — `.claude/commands/review.md`:
-```markdown
-Review the staged changes. Check for bugs, security issues, and style violations.
+| File | Commit? |
+|------|---------|
+| `CLAUDE.md` | ✅ Yes |
+| `CLAUDE.local.md` | ❌ No — personal |
+| `.claude/settings.json` | ✅ Yes |
+| `.claude/settings.local.json` | ❌ No — personal |
+| `.claude/commands/` | ✅ Yes |
+| `.claude/rules/` | ✅ Yes |
+| `.claude/agents/` | ✅ Yes |
+
+Add to your `.gitignore`:
 ```
-Invoke with: `/project:review`
-
-### `.claude/rules/`
-Modular instruction files loaded alongside `CLAUDE.md`. Break large instruction sets into topic files here (testing rules, API conventions, etc.).
-
-### `.claude/skills/`
-Auto-invoked workflow definitions. Each subfolder is a skill with a `SKILL.md` describing when and how Claude should invoke it automatically.
-
-### `.claude/agents/`
-Subagent persona definitions. Define specialized agents Claude can spawn for isolated tasks (e.g., a strict security-auditor persona).
+CLAUDE.local.md
+.claude/settings.local.json
+```
 
 ---
 
-## What gets committed vs gitignored
+## Other agents
 
-| File | Commit? | Why |
-|------|---------|-----|
-| `CLAUDE.md` | ✅ Yes | team instructions |
-| `CLAUDE.local.md` | ❌ No | personal overrides |
-| `.claude/settings.json` | ✅ Yes | shared permissions |
-| `.claude/settings.local.json` | ❌ No | personal permissions |
-| `.claude/commands/` | ✅ Yes | shared slash commands |
-| `.claude/rules/` | ✅ Yes | shared rules |
-| `.claude/skills/` | ✅ Yes | shared workflows |
-| `.claude/agents/` | ✅ Yes | shared agent personas |
-
----
-
-## Tips
-
-- Keep `CLAUDE.md` under ~1000 tokens — Claude reads it every session
-- Split large instruction sets across `rules/` files instead of one giant `CLAUDE.md`
-- Personal editor preferences go in `CLAUDE.local.md`, never `CLAUDE.md`
-- Run `/init` to auto-generate a starter `CLAUDE.md` from your codebase
-
----
-
-## References
-
-- [Official Claude Code Docs](https://docs.anthropic.com/en/docs/claude-code)
-- [CLAUDE.md reference](https://docs.anthropic.com/en/docs/claude-code/memory)
-- [Settings reference](https://docs.anthropic.com/en/docs/claude-code/settings)
+| Agent | Boilerplate |
+|-------|-------------|
+| Cursor | [agent-anatomy/cursor](https://github.com/agent-anatomy/cursor) |
+| OpenAI Codex | [agent-anatomy/codex](https://github.com/agent-anatomy/codex) |
+| Windsurf | [agent-anatomy/windsurf](https://github.com/agent-anatomy/windsurf) |
+| More... | [agent-anatomy](https://github.com/agent-anatomy) |

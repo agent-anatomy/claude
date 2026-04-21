@@ -1,0 +1,17 @@
+# Local Overrides
+
+<!--
+  Copy this file to CLAUDE.local.md (gitignored).
+  Use for personal preferences that shouldn't apply to the whole team.
+-->
+
+## My preferences
+
+- Response style: concise / verbose (pick one)
+- Always show full file paths in suggestions
+- Prefer functional style over OOP
+
+## My shortcuts
+
+<!-- Define personal slash-command-like shortcuts here -->
+- When I say "ship it" — run lint, tests, then summarize what's ready to commit
