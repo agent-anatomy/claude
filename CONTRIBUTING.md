@@ -1,30 +1,25 @@
-# Contributing to Agent Anatomy
+# Contributing
 
-## Adding a new agent
+## Improve this boilerplate
 
-1. Fork this repo
-2. Create `your-agent/README.md` using [TEMPLATE.md](./TEMPLATE.md)
-3. Add your agent to the table in the root [README.md](./README.md)
-4. Open a PR with title: `add: <agent-name> anatomy`
-
-## Updating existing docs
-
-Found something wrong or outdated? Open a PR directly — no issue needed for small fixes.
+Found something wrong, outdated, or missing? Open a PR directly — no issue needed for small fixes.
 
 ## PR checklist
 
-- [ ] Folder name is lowercase, hyphenated (e.g. `github-copilot/`)
-- [ ] README follows the template structure
-- [ ] Agent added to root README table
-- [ ] No placeholder text left in the template
+- [ ] Changes tested against the current version of the agent
+- [ ] README updated if files/structure changed
+- [ ] No placeholder text left in template files
 
-## What makes a good anatomy doc
+## What makes a good contribution
 
-- **Accurate** — tested against current agent version
-- **Complete** — covers all config files/folders
-- **Practical** — includes what to commit vs gitignore
-- **Linked** — points to official docs
+- **Accurate** — tested against current agent version, not guessed
+- **Practical** — real working files, not just docs
+- **Concise** — comments explain the why, not the obvious
+
+## Adding a new agent
+
+Wrong repo? Head to [agent-anatomy](https://github.com/agent-anatomy/agent-anatomy) to propose a new agent boilerplate.
 
 ## Questions
 
-Open an issue. We're friendly.
+Open an issue.
