@@ -9,15 +9,10 @@ Part of [agent-anatomy](https://github.com/agent-anatomy) — boilerplates for e
 ## Usage
 
 ```bash
-# Clone into a temp folder
 git clone https://github.com/agent-anatomy/claude.git .claude-boilerplate
-
-# Copy into your project
 cp .claude-boilerplate/CLAUDE.md ./CLAUDE.md
 cp .claude-boilerplate/CLAUDE.local.md.example ./CLAUDE.local.md
 cp -r .claude-boilerplate/.claude ./.claude
-
-# Clean up
 rm -rf .claude-boilerplate
 ```
 
@@ -48,6 +43,34 @@ CLAUDE.local.md.example        → copy → CLAUDE.local.md (gitignored)
 
 ---
 
+## What is CLAUDE.md?
+
+`CLAUDE.md` is the primary instruction file for Claude Code. Claude reads it automatically at the start of every session. It tells Claude about your project — the stack, commands, conventions, and rules it must follow.
+
+Think of it as a `README` for Claude, not for humans.
+
+**What to put in CLAUDE.md:**
+- Project overview (2-3 sentences)
+- Build, test, lint commands
+- Coding conventions
+- What Claude should never touch
+- Domain-specific context not obvious from the code
+
+---
+
+## What is the .claude/ folder?
+
+The `.claude/` folder is the control center for Claude Code in your project. It contains:
+
+| Path | Purpose |
+|------|---------|
+| `settings.json` | Which tools Claude can run without asking |
+| `commands/` | Custom `/project:` slash commands |
+| `rules/` | Modular instruction files |
+| `agents/` | Subagent personas for specialized tasks |
+
+---
+
 ## What to commit vs gitignore
 
 | File | Commit? |
@@ -68,6 +91,25 @@ CLAUDE.local.md
 
 ---
 
+## FAQ
+
+**Does Claude Code read CLAUDE.md automatically?**
+Yes. Every session, without you doing anything.
+
+**Can I have multiple CLAUDE.md files?**
+Yes. One at the root, plus one in any subdirectory. Claude merges them — subdirectory rules apply when working in that subtree.
+
+**What's the difference between CLAUDE.md and .claude/rules/?**
+`CLAUDE.md` is the main file — start here. `rules/` is for splitting large instruction sets into topic files that Claude also loads.
+
+**Should I commit .claude/settings.json?**
+Yes. It defines which tools Claude can run in your project. Commit it so the whole team gets the same defaults.
+
+**What are Claude Code slash commands?**
+Commands you invoke with `/project:name`. Each `.md` file in `.claude/commands/` becomes one. The file content is the prompt Claude receives.
+
+---
+
 ## Other agents
 
 | Agent | Boilerplate |
@@ -75,4 +117,6 @@ CLAUDE.local.md
 | Cursor | [agent-anatomy/cursor](https://github.com/agent-anatomy/cursor) |
 | OpenAI Codex | [agent-anatomy/codex](https://github.com/agent-anatomy/codex) |
 | Windsurf | [agent-anatomy/windsurf](https://github.com/agent-anatomy/windsurf) |
-| More... | [agent-anatomy](https://github.com/agent-anatomy) |
+| GitHub Copilot | [agent-anatomy/copilot](https://github.com/agent-anatomy/copilot) |
+| Aider | [agent-anatomy/aider](https://github.com/agent-anatomy/aider) |
+| Gemini CLI | [agent-anatomy/gemini](https://github.com/agent-anatomy/gemini) |
