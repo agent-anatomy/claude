@@ -1,3 +1,7 @@
+---
+description: Run pre-deploy checklist before shipping
+---
+
 Prepare this branch for deployment.
 
 Run in order:

@@ -1,3 +1,7 @@
+---
+description: Review staged changes before committing
+---
+
 Review the staged changes before I commit.
 
 Check for:

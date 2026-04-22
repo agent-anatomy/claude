@@ -1,3 +1,8 @@
+---
+description: Fix a GitHub issue
+argument-hint: <issue-url-or-number>
+---
+
 Fix the GitHub issue described below.
 
 Steps:

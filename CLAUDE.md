@@ -1,7 +1,8 @@
 # Project
 
-<!-- Replace this with a 2-3 sentence description of your project -->
+<!-- Replace with a 2-3 sentence description of your project -->
 A [type] application that [does what] for [who].
+Built with [stack]. Deployed on [platform].
 
 ## Stack
 
@@ -9,7 +10,7 @@ A [type] application that [does what] for [who].
 - Language:
 - Framework:
 - Database:
-- Other:
+- Hosting:
 
 ## Commands
 
@@ -23,29 +24,34 @@ npm run dev
 # Run tests
 npm test
 
-# Build
+# Build for production
 npm run build
 
 # Lint
 npm run lint
 ```
 
-## Architecture
+## Project structure
 
-<!-- Briefly describe how the project is structured -->
+<!-- How this repo is organized -->
 - `src/` — application source
 - `tests/` — test files
 - `docs/` — documentation
 
 ## Rules
 
-<!-- Add project-specific rules Claude must follow -->
+<!-- Non-obvious constraints Claude must follow -->
 - Follow existing code style — don't introduce new patterns without discussion
 - Write tests for all new functionality
-- Never modify generated files in `generated/`
+- Never modify generated files
 - Prefer explicit over clever
 
-## Context
+## Important context
 
 <!-- Anything Claude needs to know that isn't obvious from the code -->
+- 
+
+## What NOT to do
+
+<!-- Guard rails — common mistakes to avoid in this codebase -->
 - 
